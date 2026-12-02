@@ -1,4 +1,4 @@
-import "./ClientStyle.css";
+import "./ClientSlideStyle.css";
 import mahi from "../../assets/logo/mahi.png";
 import gojo from "../../assets/logo/jujutsu_kaisen.jpg";
 import nana from "../../assets/logo/nana.jpg";
