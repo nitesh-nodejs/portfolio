@@ -1,0 +1,31 @@
+/* src/styles/button.css */
+.animated-button {
+        padding: 6px 12px;
+        font-weight: 600;
+        background-color: #000;
+        /* color: #007bff; */
+        color: #ff0000;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: transform 0.3s ease, background-color 0.3s ease;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+.animated-button:hover {
+        transform: scale(1.05);
+        /* background-color: #0056b3; */
+        background-color: #ff0000;
+        color: #000;
+}
+
+.animated-button:active {
+        transform: scale(0.97);
+}
+
+
+@media (max-width: 840px) {
+        .animated-button {
+                display: none;
+        }
+}

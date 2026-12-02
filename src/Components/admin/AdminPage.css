@@ -1,0 +1,93 @@
+.admin-container {
+  display: flex;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 25%;
+  background-color: #2c3e50;
+  color: white;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.sidebar h2 {
+  margin-bottom: 20px;
+}
+
+.user-item {
+  padding: 10px;
+  background-color: #34495e;
+  margin-bottom: 10px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: 0.3s;
+}
+
+.user-item:hover {
+  background-color: #1abc9c;
+}
+
+/* Chat Section */
+.chat-section {
+  width: 75%;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 15px;
+  padding-right: 10px;
+}
+
+.message {
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  max-width: 60%;
+}
+
+.user-message {
+  background-color: #ecf0f1;
+  align-self: flex-start;
+}
+
+.admin-message {
+  background-color: #3498db;
+  color: white;
+  align-self: flex-end;
+}
+
+/* Reply Box */
+.reply-box {
+  display: flex;
+}
+
+.reply-box input {
+  flex: 1;
+  padding: 10px;
+  font-size: 14px;
+}
+
+.reply-box button {
+  padding: 10px 20px;
+  border: none;
+  background-color: #2ecc71;
+  color: white;
+  cursor: pointer;
+}
+
+.reply-box button:hover {
+  background-color: #27ae60;
+}
+
+.no-user {
+  font-size: 18px;
+  color: gray;
+}

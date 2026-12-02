@@ -1,0 +1,124 @@
+/* Wrapper for glowing border */
+.card-wrapper {
+  position: relative;
+  border-radius: 20px;
+  padding: 1.5px;
+  /* border thickness */
+  transition: all, .1s ease-out;
+
+}
+
+.card-wrapper:hover {
+  scale: 1.2;
+  z-index: 10;
+}
+
+.card-wrapper:first-child:hover {
+  box-shadow: 2px 5px 20px orangered;
+}
+.card-wrapper:nth-child(2):hover:hover {
+  box-shadow: 2px 5px 20px violet;
+}
+.card-wrapper:nth-child(3):hover:hover {
+  box-shadow: 2px 5px 20px yellow;
+}
+.card-wrapper:nth-child(4):hover:hover {
+  box-shadow: 2px 5px 20px green;
+}
+.card-wrapper:nth-child(5):hover:hover {
+  box-shadow: 2px 5px 20px rgb(0, 238, 255);
+}
+
+/* Animated shining border */
+.card-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 3px;
+  background: linear-gradient(45deg,
+      #00f5ff,
+      #ffff00,
+      #00f5ff);
+  background-size: 400% 400%;
+  animation: shine 6s linear infinite;
+  /* backdrop-filter: blur(15px); */
+}
+
+/* Makes only*/
+.card::after {
+  content: "";
+  position: absolute;
+  background: linear-gradient(90deg, #00f5ff, #ff00c8);
+  opacity: .3;
+  top: 100%;
+  left: 10%;
+  width: 90%;
+  height: 50px;
+  transform: translateX(20%);
+  filter: blur(20px);
+}
+
+/* Transparent glass card */
+.card {
+  position: relative;
+  width: 260px;
+  padding: 20px;
+  border-radius: 18px;
+  backdrop-filter: blur(15px);
+  /* background: rgba(0, 0, 0, 0.8); */
+  background-color: #0d0d0f;
+  text-align: center;
+  color: white;
+}
+
+/* Image */
+.card-image {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Name */
+.card-name {
+  margin: 15px 0 10px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* Progress bar container */
+.progress-container {
+  width: 100%;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* Progress bar */
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #00f5ff, #ff00c8);
+  border-radius: 20px;
+  transition: width 0.5s ease-in-out;
+}
+
+/* Percentage text */
+.percentage-text {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* Shining animation */
+@keyframes shine {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 400% 50%;
+  }
+}
