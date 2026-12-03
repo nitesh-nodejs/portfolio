@@ -7,7 +7,6 @@ gsap.registerPlugin(ScrollTrigger);
 export function useFadeIn() {
     
     const ref = useRef(null);
-    console.log(ref.current)
     gsap.to(ref.current, {
         scale: -.5,
         y: -50,

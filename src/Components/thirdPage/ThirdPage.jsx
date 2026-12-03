@@ -15,7 +15,7 @@ export function ThirdPage() {
             body: formData
         })
         const data = await response.json();
-        console.log(data)
+        console.log(`${data} Ln:18 ThirdPage.jsx`)
     }
 
     return (

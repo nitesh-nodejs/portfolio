@@ -4,6 +4,8 @@ import css from "../../assets/logo/css.png";
 import html from "../../assets/logo/html5.png";
 import nodejs from "../../assets/logo/nodejs (1).png";
 import reactjs from "../../assets/logo/reactjslogo.png";
+import rust from "../../assets/logo/rust-svgrepo-com.svg";
+import mdb from "../../assets/logo/mongodb.svg";
 import { useRef, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import gsap from 'gsap'
@@ -63,7 +65,12 @@ export default function Second() {
                         percentage={100}
                     />
                     <TransparentCard
-                        image={nodejs}
+                        image={rust}
+                        name="  RUST"
+                        percentage={100}
+                    />
+                    <TransparentCard
+                        image={mdb}
                         name="  MONGODB"
                         percentage={100}
                     />

@@ -5,16 +5,16 @@ import nana from "../../assets/logo/nana.jpg";
 import nani from "../../assets/logo/nani.jpg";
 import { useEffect, useState } from "react";
 import { useRef } from "react";
+
 export default function ClientSlide() {
     const [position, setPosition] = useState(0);
     let slideImageRef = useRef([])
     const imageArray = [gojo, nani, mahi, nana];
-
     useEffect(() => {
         slideImageRef.current.forEach((image, index) => {
             image.style.left = `${index * 100}%`
         })
-    })
+    }, [])
 
     useEffect(() => {
         slideImageRef.current.forEach((elem) => {
@@ -23,16 +23,16 @@ export default function ClientSlide() {
     }, [position])
 
     const goPrevious = () => {
-        setPosition((prev) => prev === imageArray.length - 1 ? 0 : prev + 1)
-        console.log(position)
+        if(position === 0) return;
+        setPosition(prev => prev + 1)
     }
     const goNext = () => {
-        setPosition((prev) => prev === 0 ? -(imageArray.length - 1) : prev - 1);
-        console.log(position)
+        if(position <= -3) return setPosition(0);
+        setPosition((prev) => prev - 1);
     }
     return (
         <section id="clientSlider">
-            <div style={{height: "80px", width:"40%", border: "2px solid #0f172a", margin: "30px", borderRadius: "10px", alignContent: "center", textAlign: "center"}}>
+            <div style={{ height: "80px", width: "40%", border: "2px solid #0f172a", margin: "30px", borderRadius: "10px", alignContent: "center", textAlign: "center" }}>
                 <h1>What my clients are saying?</h1>
             </div>
             <div className="parentImgContainer">
