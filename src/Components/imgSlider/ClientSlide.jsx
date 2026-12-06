@@ -27,7 +27,7 @@ export default function ClientSlide() {
         setPosition(prev => prev + 1)
     }
     const goNext = () => {
-        if(position <= -3) return setPosition(0);
+        if(position <= -(imageArray.length-1)) return setPosition(0);
         setPosition((prev) => prev - 1);
     }
     return (

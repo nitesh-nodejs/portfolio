@@ -4,18 +4,18 @@ import { useEffect } from "react";
 
 export function ThirdPage() {
 
-    const mainURL = "http://127.0.0.1:5000";
-    const userId = "user12906";
+    const mainURL = "http://127.0.0.1:3000";
+    const userId = "123";
     async function sendMessage(e) {
         e.preventDefault();
 
-        const formData = new FormData(e.currenTarget)
-        const response = await fetch(`${mainURL}/contact/${userId}`, {
-            method: "POST",
-            body: formData
-        })
-        const data = await response.json();
-        console.log(`${data} Ln:18 ThirdPage.jsx`)
+        const formData = new FormData(e.target)
+        // const response = await fetch(`${mainURL}/signup/${userId}`, {
+        //     method: "POST",
+        //     body: formData
+        // })
+        // const data = await response.json();
+        // console.log(`${data} Ln:18 ThirdPage.jsx`)
     }
 
     return (
