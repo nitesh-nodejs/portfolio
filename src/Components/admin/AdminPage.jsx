@@ -1,5 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./AdminPage.css";
+import { useNavigate } from "react-router-dom";
+import auth from "../../helpers/auth.js";
 
 const AdminPage = () => {
   const [users] = useState([
@@ -19,13 +21,16 @@ const AdminPage = () => {
       ],
     },
   ]);
-
   const [selectedUser, setSelectedUser] = useState(null);
   const [replyMessage, setReplyMessage] = useState("");
-
+  const navigate = useNavigate();
   const handleUserSelect = (user) => {
     setSelectedUser(user);
   };
+
+  useEffect(() => {
+    auth(navigate, "adminDashboard");
+  }, [navigate])
 
   const handleReply = () => {
     if (!replyMessage.trim()) return;

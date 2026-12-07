@@ -1,6 +1,6 @@
-
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import auth from "../../helpers/auth.js";
 
 export default function AdminLogin() {
   const [credentials, setCredentials] = useState({
@@ -11,7 +11,12 @@ export default function AdminLogin() {
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
   const [loading, setLoading] = useState(false);
-
+  const [autoLoading, setAutoLoading] = useState(false);
+  const [getApiResponse, setGetApiResponse] = useState({
+    data: "",
+    statusCode: "",
+    error: ""
+  });
   const navigate = useNavigate();
 
   const styles = {
@@ -112,6 +117,9 @@ export default function AdminLogin() {
       cursor: "not-allowed",
     },
   };
+  useEffect(() => {
+     auth(navigate, "login");
+  }, [navigate])
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -173,7 +181,7 @@ export default function AdminLogin() {
       try {
         data = await response.json();
       } catch {
-        // Response body may be empty or invalid JSON.
+        console.log("Response body may be empty or invalid JSON ln:175");
       }
 
       if (response.ok) {
@@ -205,21 +213,7 @@ export default function AdminLogin() {
   };
   // temprary Fn doing GET req To Told Server That Cookie Has been enexpired so that whoever is logged in can 
   // out from server and later your choice if u utilise this fn
-  const autoLogout = async () => {
-    try {
-      const response = fetch(`${import.meta.env.VITE_API_URL}/admin`, {
-        method: "GET",
-        credentials: "include"
-      });
-      let data = await response.json();
-      console.log(`${data} autoLogout 214`)
-    } catch (error) {
-      console.log("error on Get request: ", error)
-    }
-  }
-  useEffect(() => {
-    autoLogout()
-  }, [])
+
   return (
     <div style={styles.container}>
       <form
