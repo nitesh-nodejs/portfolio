@@ -17,6 +17,10 @@ const router = createBrowserRouter([
   , {
     path: "/login",
     element: <AdminLogin />
+  },
+  {
+    path: "/error",
+    element: <div><h1>Error: Internal Server Error! Try again later...</h1></div>
   }
 ])
 createRoot(document.getElementById('root')).render(

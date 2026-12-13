@@ -28,6 +28,7 @@ export default async function auth(navigation, currentPage = "") {
                 console.log(error2, "229")
             }
         } catch (error) {
+            navigation("/error")
             console.log("error on Get request: ", error)
         }
     }
