@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import auth from "../../helpers/auth.js";
 
 export default function AdminLogin() {
   const [credentials, setCredentials] = useState({
@@ -11,115 +10,7 @@ export default function AdminLogin() {
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [autoLoading, setAutoLoading] = useState(false);
-  const [getApiResponse, setGetApiResponse] = useState({
-    data: "",
-    statusCode: "",
-    error: ""
-  });
   const navigate = useNavigate();
-
-  const styles = {
-    container: {
-      minHeight: "100vh",
-      width: "100%",
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
-      backgroundColor: "#131415",
-      padding: "20px",
-      boxSizing: "border-box",
-      fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-    },
-
-    form: {
-      width: "100%",
-      maxWidth: "380px",
-      padding: "32px",
-      backgroundColor: "#0e0c0c",
-      border: "1px solid #000000",
-      borderRadius: "12px",
-      boxSizing: "border-box",
-      boxShadow: "0 4px 12px rgba(0,0,0,0.04)",
-    },
-
-    heading: {
-      fontSize: "24px",
-      fontWeight: "600",
-      color: "#1f2328",
-      margin: "0 0 25px",
-      textAlign: "center",
-    },
-
-    field: {
-      marginBottom: "18px",
-    },
-
-    label: {
-      display: "block",
-      fontSize: "14px",
-      fontWeight: "500",
-      color: "#1f2328",
-      marginBottom: "7px",
-    },
-
-    input: {
-      width: "100%",
-      height: "40px",
-      padding: "8px 12px",
-      border: "1px solid #d1d9e0",
-      borderRadius: "6px",
-      fontSize: "14px",
-      outline: "none",
-      boxSizing: "border-box",
-      backgroundColor: "#141414",
-      color: "#1f2328",
-    },
-
-    inputError: {
-      border: "1px solid #cf222e",
-      boxShadow: "0 0 0 2px rgba(207,34,46,0.1)",
-    },
-
-    errorText: {
-      color: "#cf222e",
-      fontSize: "12px",
-      marginTop: "5px",
-      lineHeight: "1.4",
-    },
-
-    serverError: {
-      padding: "12px",
-      marginBottom: "18px",
-      border: "1px solid #ff8182",
-      borderRadius: "6px",
-      backgroundColor: "#ffebe9",
-      color: "#cf222e",
-      fontSize: "13px",
-      lineHeight: "1.5",
-    },
-
-    button: {
-      width: "100%",
-      height: "40px",
-      border: "none",
-      borderRadius: "6px",
-      backgroundColor: "#1f883d",
-      color: "#ffffff",
-      fontSize: "14px",
-      fontWeight: "600",
-      cursor: "pointer",
-      marginTop: "5px",
-    },
-
-    disabledButton: {
-      opacity: 0.65,
-      cursor: "not-allowed",
-    },
-  };
-  useEffect(() => {
-     auth(navigate, "login");
-  }, [navigate])
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -147,25 +38,26 @@ export default function AdminLogin() {
     setServerError("");
 
     const newErrors = {};
+// If username field is empty set it into newError
+if (!credentials.username.trim()) {
+  newErrors.username = "Username is required.";
+}
 
-    if (!credentials.username.trim()) {
-      newErrors.username = "Username is required.";
-    }
-
-    if (!credentials.password) {
+// If password field is empty set it into newError
+if (!credentials.password) {
       newErrors.password = "Password is required.";
     }
-
+// if password and username is is Empty then setErrors and that empty username and password and Return
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
       return;
     }
-
+// Here setLoading true, which is by default false
     setLoading(true);
 
-    try {
+    try { //if fetch faild Error on line 95
       const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/admin/signin/123`,
+        `${import.meta.env.VITE_API_URL}/login`,
         {
           method: "POST",
           credentials: "include",
@@ -175,14 +67,6 @@ export default function AdminLogin() {
           body: JSON.stringify(credentials),
         }
       );
-
-      let data = {};
-
-      try {
-        data = await response.json();
-      } catch {
-        console.log("Response body may be empty or invalid JSON ln:175");
-      }
 
       if (response.ok) {
         navigate("/admin", { replace: true });
@@ -315,3 +199,102 @@ export default function AdminLogin() {
     </div>
   );
 }
+
+  const styles = {
+    container: {
+      minHeight: "100vh",
+      width: "100%",
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      backgroundColor: "#131415",
+      padding: "20px",
+      boxSizing: "border-box",
+      fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    },
+
+    form: {
+      width: "100%",
+      maxWidth: "380px",
+      padding: "32px",
+      backgroundColor: "#0e0c0c",
+      border: "1px solid #000000",
+      borderRadius: "12px",
+      boxSizing: "border-box",
+      boxShadow: "0 4px 12px rgba(0,0,0,0.04)",
+    },
+
+    heading: {
+      fontSize: "24px",
+      fontWeight: "600",
+      color: "#1f2328",
+      margin: "0 0 25px",
+      textAlign: "center",
+    },
+
+    field: {
+      marginBottom: "18px",
+    },
+
+    label: {
+      display: "block",
+      fontSize: "14px",
+      fontWeight: "500",
+      color: "#1f2328",
+      marginBottom: "7px",
+    },
+
+    input: {
+      width: "100%",
+      height: "40px",
+      padding: "8px 12px",
+      border: "1px solid #d1d9e0",
+      borderRadius: "6px",
+      fontSize: "14px",
+      outline: "none",
+      boxSizing: "border-box",
+      backgroundColor: "#141414",
+      color: "#1f2328",
+    },
+
+    inputError: {
+      border: "1px solid #cf222e",
+      boxShadow: "0 0 0 2px rgba(207,34,46,0.1)",
+    },
+
+    errorText: {
+      color: "#cf222e",
+      fontSize: "12px",
+      marginTop: "5px",
+      lineHeight: "1.4",
+    },
+
+    serverError: {
+      padding: "12px",
+      marginBottom: "18px",
+      border: "1px solid #ff8182",
+      borderRadius: "6px",
+      backgroundColor: "#ffebe9",
+      color: "#cf222e",
+      fontSize: "13px",
+      lineHeight: "1.5",
+    },
+
+    button: {
+      width: "100%",
+      height: "40px",
+      border: "none",
+      borderRadius: "6px",
+      backgroundColor: "#1f883d",
+      color: "#ffffff",
+      fontSize: "14px",
+      fontWeight: "600",
+      cursor: "pointer",
+      marginTop: "5px",
+    },
+
+    disabledButton: {
+      opacity: 0.65,
+      cursor: "not-allowed",
+    },
+  };

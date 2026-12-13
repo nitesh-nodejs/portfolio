@@ -4,7 +4,7 @@ const AdminBtn = () => {
     const navigate = useNavigate();
     return <>
         <button
-            onClick={() => navigate("/login")}
+            onClick={() => navigate("/admin")}
             style={{ position: "fixed", bottom: "10px", right: "10px" }}
         >
             Admin
