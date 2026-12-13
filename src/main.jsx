@@ -20,7 +20,7 @@ const router = createBrowserRouter([
   },
   {
     path: "/error",
-    element: <div><h1>Error: Internal Server Error! Try again later...</h1></div>
+    element: <div><h1>Internal Server Error! Try again later...</h1></div>
   }
 ])
 createRoot(document.getElementById('root')).render(
