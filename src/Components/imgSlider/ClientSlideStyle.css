@@ -14,7 +14,8 @@
     .parentImgContainer {
         height: 60vh;
         width: 50vw;
-        box-shadow: 10px 10px 30px black;
+        box-shadow: 10px 10px 30px orangered;
+        /* box-shadow: ; */
         border-radius: 5px;
         position: relative;
         overflow: hidden;

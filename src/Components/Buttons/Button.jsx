@@ -4,12 +4,11 @@ import { Link } from 'react-router-dom';
 import "../Buttons/ButtonStyle.css"
 
 const AnimatedButton = ({ label = "button", setDisplayStyle }) => {
-  const [isActive, setIsActive] = useState({});
   return (
     <button className="animated-button"
     onClick={() => setDisplayStyle((prev) => ({...prev, display: prev.display == "none" ? "block" : "none" }))}
     >
-    {label}
+    <span style={{color: label.startsWith("M") ? "black" : ""}}>{label}</span>
      </button>
   );
 };

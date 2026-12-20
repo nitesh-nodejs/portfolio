@@ -1,4 +1,5 @@
 import "./ClientSlideStyle.css";
+import "./ReflexEffect.css";
 import mahi from "../../assets/logo/mahi.png";
 import gojo from "../../assets/logo/jujutsu_kaisen.jpg";
 import nana from "../../assets/logo/nana.jpg";
@@ -23,18 +24,24 @@ export default function ClientSlide() {
     }, [position])
 
     const goPrevious = () => {
-        if(position === 0) return;
+        if (position === 0) return;
         setPosition(prev => prev + 1)
     }
     const goNext = () => {
-        if(position <= -(imageArray.length-1)) return setPosition(0);
+        if (position <= -(imageArray.length - 1)) return setPosition(0);
         setPosition((prev) => prev - 1);
     }
     return (
         <section id="clientSlider">
-            <div style={{ height: "80px", width: "40%", border: "2px solid #0f172a", margin: "30px", borderRadius: "10px", alignContent: "center", textAlign: "center" }}>
-                <h1>What my clients are saying?</h1>
+            {/* <div style={{ height: "80px", width: "40%", border: "2px solid #0f172a", margin: "30px", borderRadius: "10px", alignContent: "center", textAlign: "center" }}>
+                <h1><span style={{color: "orangered"}}>What my clients are saying?</span></h1>
+            </div> */}
+            <div className="testimonial-header">
+                <h1 className="mirror-text">
+                    <span>What my clients are saying?</span>
+                </h1>
             </div>
+
             <div className="parentImgContainer">
                 {imageArray.map((item, index) => {
                     return <img

@@ -15,7 +15,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 function Landingpage() {
     const headerBtns = useRef(null);
-    const animeRef = useRef(null);
+    // const animeRef = useRef(null);
     const [animation, setAnimation] = useState("");
     const [displayStyle, setDisplayStyle] = useState({ display: "none" });
 
@@ -51,6 +51,8 @@ function Landingpage() {
         textAnimation(["Coder", "FullStack Web Developer", "Software Engineer", "Mathematician"], setAnimation);
     }, []);
 
+    
+
     return (
         <>
             <section id="landing-page-container">
@@ -60,8 +62,8 @@ function Landingpage() {
                 <AdminBtn />
                     <div className="content-container">
                         <div className="my-self">
-                            <p><b>Hi, I'm Nitesh Singh<span>.</span></b></p>
-                            <p>A <span style={{ color: "#707070" }}>passionate</span></p>
+                            <p><b>Hi, I'm <span style={{color: "orangered"}}>N!tesh</span> Singh<span>.</span></b></p>
+                            <p>A <span style={{ color: "royalblue" }}>passionate</span></p>
                             <p style={{ fontSize: "20px", height: "30px", color: "#707070" }}>{animation}</p>
                         </div>
                         <div className="about-container">

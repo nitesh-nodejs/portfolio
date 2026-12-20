@@ -39,8 +39,8 @@ export default function Second() {
                     textAlign: "center",
                     marginBottom: "20px"
                 }}>
-                    <h2>My Tech Stack</h2>
                     <p>Technologies i work with</p>
+                    <h2 className="mirror-text">My Tech Stack</h2>
                 </div>
                 <div className="technologies">
 

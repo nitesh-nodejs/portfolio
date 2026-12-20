@@ -1,0 +1,76 @@
+.testimonial-header {
+    position: relative;
+    overflow: hidden;
+    height: 80px;
+    width: 40%;
+    border: 2px solid #0f172a;
+    margin: 30px;
+    border-radius: 10px;
+
+    /* Centers the h1 cleanly */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    /*Ensure a solid or subtle background so the shine pops */
+    /* background: #f8fafc;  */
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease;
+}
+
+.testimonial-header h1 {
+    margin: 0;
+    color: orangered;
+    font-size: 1.5rem;
+}
+
+/* Reflection beam */
+.testimonial-header::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(to right,
+            rgba(255, 105, 65, 0.2) 0%,
+            rgba(255, 255, 255, 0.7) 50%,
+            rgba(255, 105, 65, 0.2) 100%);
+    transform: translateX(-250%) skewX(-25deg);
+    pointer-events: none;
+}
+
+/* Trigger smooth one-way sweep on hover */
+.testimonial-header:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    animation: autoShine 4s ease-in-out infinite;
+
+}
+
+.testimonial-header:hover::after {
+    animation: shineSweep 0.75s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes shineSweep {
+    0% {
+        transform: translateX(-250%) skewX(-25deg);
+    }
+
+    100% {
+        transform: translateX(400%) skewX(-25deg);
+    }
+}
+
+.mirror-text {
+  margin: 0;
+  color: orangered;
+  font-size: 1.5rem;
+  
+  /* Creates an upside-down reflection 2px below the letters that fades out */
+  -webkit-box-reflect: below -4px linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 30%,
+    rgba(0, 0, 0, 0.35) 100%
+  );
+}

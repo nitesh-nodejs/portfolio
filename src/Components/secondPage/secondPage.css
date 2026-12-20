@@ -12,7 +12,7 @@
         radial-gradient(circle, #ffffff22 1px, transparent 1px), radial-gradient(circle, #ffffff11 1px, transparent 1px);
     background-size: 25px 25px, 50px 50px;
     background-position: 0 0, 12.5px 12.5px; */
-  /* box-shadow: rgba(255, 2, 0, .9); */
+  box-shadow: rgba(255, 2, 0, .9);
     /* -------PROFESSIONAL DOTTED GRID-------- */
 
   .techContainer {
@@ -20,10 +20,9 @@
     /* height: calc(100% - 350px); */
     height: 100vh;
     width: 90%;
-    /* background-color: red; */
+    /* background-color: royalblue; */
 
     .technologies {
-      /* background-color: lightblue; */
       display: flex;
       position: relative;
       gap: 30px;

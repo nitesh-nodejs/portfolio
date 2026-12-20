@@ -52,7 +52,7 @@ const projects = [
 const ProjectsPage = () => {
   return (
     <div className="projects-container">
-      <h1 className="projects-title">My Projects</h1>
+      <h1 className="projects-title mirror-text">My Projects</h1>
       <div className="projects-grid">
         {projects.map((project) => (
           <div key={project.id} className="project-card">
