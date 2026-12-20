@@ -1,5 +1,5 @@
-import React from "react";
 import "./ProjectsPage.css";
+import calculator from "./calc.png";
 
 const projects = [
   {
@@ -22,7 +22,7 @@ const projects = [
   },
   {
     id: 3,
-    title: "Portfolio Website",
+    title: "Log Parser",
     description:
       "Personal portfolio website showcasing projects, skills, and contact form.",
     image: "https://via.placeholder.com/400x250",
@@ -33,10 +33,10 @@ const projects = [
     id: 4,
     title: "Advance Calculator",
     description:
-      "Personal portfolio website showcasing projects, skills, and contact form.",
-    image: "https://via.placeholder.com/400x250",
-    github: "https://github.com/yourusername/project3",
-    demo: "file:///E:/javaScript/calculator/calculate.html",
+      "Clone of window calculator Not completly now but enough.",
+    image: calculator,
+    github: "https://github.com/nitesh-nodejs/calculator.git",
+    demo: "https://calculator-nine-gamma-76.vercel.app/",
   },
   {
     id: 5,
