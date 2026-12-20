@@ -29,11 +29,11 @@ const Illustration = ({displayStyle, setDisplayStyle}) => {
 
     return (
         <section className="about" style={displayStyle}>
-            {/* <div className="cross-icon">
+            <div className="cross-icon">
                 <i className="fa-solid fa-xmark close-icon" 
                 onClick={() => setDisplayStyle(prev => ({...prev, display: prev.display == "none" ? "block": "none"}))}
                 ></i>
-            </div> */}
+            </div>
             <div className="about-container">
 
                 {/* LEFT SIDE */}

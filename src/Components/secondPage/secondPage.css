@@ -7,12 +7,13 @@
   width: 100%;
   /* -------PROFESSIONAL DOTTED GRID-------- */
   background-color: #0d0d0f;
-  /* background-color: #000dff; */
+  /* background-color: rgb(65, 105, 225); */
   /* background-image:
         radial-gradient(circle, #ffffff22 1px, transparent 1px), radial-gradient(circle, #ffffff11 1px, transparent 1px);
     background-size: 25px 25px, 50px 50px;
     background-position: 0 0, 12.5px 12.5px; */
-  /* -------PROFESSIONAL DOTTED GRID-------- */
+  /* box-shadow: rgba(255, 2, 0, .9); */
+    /* -------PROFESSIONAL DOTTED GRID-------- */
 
   .techContainer {
     align-content: center;

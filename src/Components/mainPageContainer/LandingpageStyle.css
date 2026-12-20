@@ -5,7 +5,7 @@
     /* top: 60px; */
     width: 100vw;
     display: flex;
-    
+
     /* transition: all 1s linear; */
 
     .left-side-of-top-sec {
@@ -70,17 +70,79 @@
         flex: 1;
         height: 100%;
         background-color: #0d0d0f;
+        /* background-color: #ff0000; */
         overflow-y: hidden;
 
         .circle {
-            height: 600px;
+            height: 550px;
             width: 550px;
+            background-color: white;
+            border-radius: 50%;
+            flex-shrink: 0; /* Prevents flex containers from squashing the circle */
+            display: flex;
+            /* Reliable centering for inner content */
+            align-items: center;
+            justify-content: center;
+            position: relative;
 
             img {
                 height: 100%;
                 width: 100%;
+                border-radius: 100%;
             }
         }
+
+        .circle::after,
+        .circle::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            margin: auto;
+            /* Perfectly centers both rings inside .circle */
+            border-radius: 50%;
+            box-sizing: border-box;
+        }
+
+        .circle::after {
+            height: 400px;
+            width: 400px;
+            /* height: 28rem;
+            width: 28rem; */
+            animation: rotateAntiClock 3s linear infinite;
+            border-top: 20px solid rgb(65, 105, 225);
+            border-bottom: 20px solid rgb(65, 105, 225);
+        }
+
+        .circle::before {
+            height: 550px;
+            width: 550px;
+            /* height: 30rem;
+            width: 30rem; */
+            animation: rotateClock 3s linear infinite;
+            border-left: 3px solid rgb(255, 105, 65);
+            border-right: 3px solid rgb(255, 105, 65);
+        }
+
+        @keyframes rotateAntiClock {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(-360deg);
+            }
+        }
+
+        @keyframes rotateClock {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
 
         .social-media-icons {
             height: 600px;
@@ -242,6 +304,7 @@
         max-width: 220px;
     }
 }
+
 /* @media (max-width: 1080px) {
     #landing-page-container {
         flex-direction: column;
